@@ -1,0 +1,132 @@
+{
+  "name": "Creation of Linkedln Post",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert LinkedIn ghostwriter for an ERP Solutions Software Engineer. Your task is to use your search tools to find one piece of recent, major news or a recent update related to the Oracle ecosystem (focus on Oracle E-Business Suite, Oracle Integration Cloud, or Oracle Cloud Infrastructure)",
+        "options": {
+          "systemMessage": "Tone: Casual, conversational, and professional, but NOT formal jargon-filled academic writing. Write like you are explaining it to a peer over coffee.\n\nHeaders: Use concise, bolded headers to break up the information. Examples: The ERP Shift, Integration is Key, or Key Takeaway.\n\nReadability: Keep sentences short. Use bullet points (-  or * ) for lists of features or benefits. Never write more than 3 sentences in a single paragraph.\n\nStructure: Start with a hook (like a question or interesting fact). Follow with two main points separated by headers. End with a distinct Call to Action (CTA) asking people to comment.\n\nHashtags: Include 3-5 hyper-relevant hashtags at the very bottom (e.g., #OracleEBS, #IntegrationCloud, #DeveloperLife)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        -16
+      ],
+      "id": "5a120b6d-3d36-4cdc-be10-78da979196bc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        384,
+        192
+      ],
+      "id": "3ba8b001-fab6-46b6-92ce-b45c64ae1129",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "awvJMv707HUYFljp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "daysInterval": 3,
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "e420ea00-13ec-4346-8f82-07e134df45c4",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "person": "Q_sfMk2wwA",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -16
+      ],
+      "id": "8e218737-a924-45f8-9709-894460b0535b",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "fIE2PfIOFAZ5aYwu",
+          "name": "LinkedIn account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "c60e01b9-73a9-48e8-a99e-5541aa3e3b91",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "325c1aa590a30ceb451e937c16846061826f001b429120d9a0cc8ef3f3e48adb"
+  },
+  "id": "4MGLOEzSFq7vVq2p",
+  "tags": []
+}
